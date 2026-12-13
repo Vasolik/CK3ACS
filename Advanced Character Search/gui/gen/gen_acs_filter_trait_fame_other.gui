@@ -75,6 +75,9 @@
 								datacontext = "[GetTrait( 'child_of_concubine_female' )]"
 								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
 							}
+							blockoverride "acs_filter_name" {
+								text = "acs_child_of_female_concubine_trait"
+							}
 							blockoverride "acs_checkbox_state" {
 								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)6' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)6' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 							}
@@ -83,8 +86,10 @@
 							datacontext = "[GetScriptedGui( 'acs_sg_filter_trait_fame_born_status' )]"
 							blockoverride "acs_trait_item_action" {
 								datacontext = "[GetTrait( 'child_of_concubine_male' )]"
-								text = "acs_child_of_male_concubine_trait"
 								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "acs_child_of_male_concubine_trait"
 							}
 							blockoverride "acs_checkbox_state" {
 								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)8' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)8' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
@@ -198,7 +203,7 @@
 				}
 			}
 			flowcontainer = {
-				acs_trait_item_left_third = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'loyal' )]"
@@ -208,7 +213,7 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1155' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1155' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_left_third = {
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'disloyal' )]"
@@ -218,7 +223,9 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1165' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1165' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_right_third = {
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'lifestyle_gardener' )]"
@@ -228,19 +235,51 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)231' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)231' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-			}
-			flowcontainer = {
-				acs_trait_item_left_third = {
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'peasant_leader' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3514' ) ).End )]"
+						datacontext = "[GetTrait( 'nomadic_philosophy' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1145' ) ).End )]"
 					}
 					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3514' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3514' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1145' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1145' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_left_third = {
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'adopted_no_inheritance' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3612' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3612' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3612' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+				acs_trait_item_right = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'merchant_associate' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3610' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3610' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3610' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'heresiarch' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)217' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)217' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)217' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'populist_leader' )]"
@@ -250,7 +289,19 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1159' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1159' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_right_third = {
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'berserker' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)183' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)183' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)183' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'viking' )]"
@@ -262,17 +313,7 @@
 				}
 			}
 			flowcontainer = {
-				acs_trait_item_left_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'berserker' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)183' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)183' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)183' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_left_third = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'shieldmaiden' )]"
@@ -282,7 +323,7 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)185' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)185' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_right_third = {
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'varangian' )]"
@@ -294,27 +335,7 @@
 				}
 			}
 			flowcontainer = {
-				acs_trait_item_left_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'nomadic_philosophy' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1145' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1145' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1145' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_left_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'adventurer_follower' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1147' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1147' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1147' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_right_third = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'adventurer' )]"
@@ -324,19 +345,19 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)215' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)215' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-			}
-			flowcontainer = {
-				acs_trait_item_left_third = {
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'conqueror' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1153' ) ).End )]"
+						datacontext = "[GetTrait( 'adventurer_follower' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1147' ) ).End )]"
 					}
 					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1153' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1153' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1147' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1147' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_left_third = {
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'augustus' )]"
@@ -346,7 +367,29 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)209' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)209' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_right_third = {
+				acs_trait_item_right = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'legend' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)266' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)266' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)266' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'conqueror' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1153' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1153' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1153' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'former_emperor' )]"
@@ -358,39 +401,7 @@
 				}
 			}
 			flowcontainer = {
-				acs_trait_item_left_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'lifestyle_poet' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3420' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3420' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3420' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_left_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'knight_errant' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3430' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3430' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3430' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_right_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'confucian_education' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3550' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3550' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3550' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-			}
-			flowcontainer = {
-				acs_trait_item_left_third = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'chakravarti' )]"
@@ -398,38 +409,6 @@
 					}
 					blockoverride "acs_checkbox_state" {
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)227' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)227' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_left_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'heresiarch' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)217' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)217' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)217' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_right_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'golden_lineage' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1169' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1169' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1169' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-			}
-			flowcontainer = {
-				acs_trait_item_left = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'greatest_of_khans' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)229' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)229' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)229' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
 				acs_trait_item_right = {
@@ -444,7 +423,7 @@
 				}
 			}
 			flowcontainer = {
-				acs_trait_item_left_third = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'campeador' )]"
@@ -454,7 +433,7 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1139' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1139' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_left_third = {
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'the_wake' )]"
@@ -462,16 +441,6 @@
 					}
 					blockoverride "acs_checkbox_state" {
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)286' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)286' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_right_third = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'lifestyle_seasoned_pastor' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1143' ) ).End )]"
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1143' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1143' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
 			}
@@ -498,7 +467,7 @@
 				}
 			}
 			flowcontainer = {
-				acs_trait_item_left_third = {
+				acs_trait_item_left = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'historical_character' )]"
@@ -508,17 +477,29 @@
 						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1151' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1151' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_left_third = {
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'legend' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)266' ) ).End )]"
+						datacontext = "[GetTrait( 'lifestyle_seasoned_pastor' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1143' ) ).End )]"
 					}
 					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)266' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)266' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1143' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1143' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
 					}
 				}
-				acs_trait_item_right_third = {
+			}
+			flowcontainer = {
+				acs_trait_item_left = {
+					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+					blockoverride "acs_trait_item_action" {
+						datacontext = "[GetTrait( 'greatest_of_khans' )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)229' ) ).End )]"
+					}
+					blockoverride "acs_checkbox_state" {
+						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)229' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)229' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+					}
+				}
+				acs_trait_item_right = {
 					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
 					blockoverride "acs_trait_item_action" {
 						datacontext = "[GetTrait( 'immortal' )]"

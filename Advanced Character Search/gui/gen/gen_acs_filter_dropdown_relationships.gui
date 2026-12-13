@@ -1,0 +1,1211 @@
+﻿types  acs_filter_dropdown_relationships_group_types {
+	type acs_filter_dropdown_relationships_group = acs_vbox_filter_group {
+		name = "acs_filter_dropdown_relationships"
+		
+		blockoverride "acs_vbox_filter_group_name" {
+			text = "acs_game_concept_relationships"
+		}
+		
+		blockoverride "acs_vbox_filter_group_toggle" {
+			onclick = "[GetVariableSystem.Toggle( 'acs_filter_dropdown_relationships' )]"
+			frame = "[Select_int32( Not( GetVariableSystem.Exists( 'acs_filter_dropdown_relationships' ) ), '(int32)1', '(int32)2' )]"
+		}
+		
+		blockoverride "acs_filter_visible" {
+			visible = "[GetVariableSystem.Exists( 'acs_filter_dropdown_relationships' )]"
+		}
+		
+		blockoverride "acs_filters" {
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" {  
+					text = "hook_filter"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "has_hook_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "no_hook_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_know_secret_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_no_hook_no_secret_filter"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "has_hook_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "no_hook_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_know_secret_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_no_hook_no_secret_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)738' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+						}
+					}
+				}
+			}
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" {
+					text = "acs_consort_of_filter"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_hegemon"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_emperor_empress"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_king_queen"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_duke_duchess"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_count_countess"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_baron_baroness"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_any_leader"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_not_leader"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_hegemon"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_emperor_empress"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_king_queen"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_duke_duchess"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_count_countess"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_baron_baroness"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_any_leader"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_consort_of_not_leader"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1385' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+				}
+			}
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" { 
+					text = "acs_child_of_filter"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_hegemon"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_emperor_empress"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_king_queen"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_duke_duchess"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_count_countess"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_baron_baroness"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_any_leader"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_not_leader"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_hegemon"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_emperor_empress"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_king_queen"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_duke_duchess"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_count_countess"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_baron_baroness"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_any_leader"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_child_of_not_leader"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1415' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+						}
+					}
+				}
+			}
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" {  
+					text = "acs_filter_relationship"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_relationship"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_nemesis"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_rival"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_soulmate"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_lover"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_best_friend"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_friend"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_guardian"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_mentor"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_ward"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_student"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_blood_brother"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_crush"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_bully"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_victim"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_relationship"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_nemesis"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_rival"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_soulmate"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_lover"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_best_friend"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_friend"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_guardian"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_mentor"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_ward"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_student"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_blood_brother"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_crush"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_bully"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_has_victim"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)300' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+				}
+			}
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" {  
+					text = "acs_filter_not_relationship"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_relationship"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_nemesis"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_rival"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_soulmate"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_lover"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_best_friend"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_friend"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_guardian"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_mentor"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_ward"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_student"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_blood_brother"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_crush"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_bully"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_victim"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_relationship"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_nemesis"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_rival"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_soulmate"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_lover"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_best_friend"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_friend"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_guardian"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_mentor"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_ward"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_student"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_blood_brother"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_crush"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_bully"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_filter_no_victim"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)320' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+						}
+					}
+				}
+			}
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" { 
+					text = "acs_my_relationships_filter"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_friend"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_lover"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_rival"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_soulmate"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_nemesis"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_bully"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_victim"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_mentor"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_ward"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_friend"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_lover"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_rival"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_soulmate"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_nemesis"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_bully"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)16' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_victim"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)17' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_mentor"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)18' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_ward"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)19' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_none"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "any_filter_option"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_friend"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_lover"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_rival"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_soulmate"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_nemesis"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_bully"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_victim"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_mentor"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_ward"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_friend"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)10' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_lover"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)11' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_rival"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)12' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_soulmate"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)13' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_nemesis"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)14' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_bully"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)15' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_victim"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)16' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_mentor"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)17' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_relationship_ward"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)18' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_relationship_none"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)19' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1800' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+						}
+					}
+				}
+			}
+			acs_filter_item = {
+				datacontext = "[GetScriptedGui( 'acs_filter_simple_dropdown' )]"
+				blockoverride "filter_name" {
+					text = "acs_knights_filter"
+				}
+				blockoverride "acs_dropdown_selected_values" {
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_knights_all_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_my_knights_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_my_knights_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_other_knights_filter"
+						}
+					}
+					acs_dropdown_selected_value = {
+						blockoverride "visibility" {
+							visible = "[ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+						blockoverride "text_button_drop" {
+							text = "acs_not_a_knight_filter"
+						}
+					}
+				}
+				blockoverride "acs_dropdown_other_values" {
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_knights_all_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_my_knights_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_my_knights_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_other_knights_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+					}
+					acs_filter_dropdown_other_value = {
+						blockoverride "text_button_drop" {
+							text = "acs_not_a_knight_filter"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value',  MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)744' ) ).AddScope( 'total_element_count' , MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+						}
+					}
+				}
+			}
+		}
+	}
+}

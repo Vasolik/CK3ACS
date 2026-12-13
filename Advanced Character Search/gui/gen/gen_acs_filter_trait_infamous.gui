@@ -72,6 +72,17 @@
 							}
 						}
 					}
+					acs_trait_item_left = {
+						datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+						blockoverride "acs_trait_item_action" {
+							datacontext = "[GetTrait( 'dealbreaker' )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3608' ) ).End )]"
+							
+						}
+						blockoverride "acs_checkbox_state" {
+							frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3608' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3608' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+						}
+					}
 				}
 				flowcontainer = { 
 					direction = vertical

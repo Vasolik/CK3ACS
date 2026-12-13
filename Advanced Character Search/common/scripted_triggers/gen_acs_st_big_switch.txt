@@ -64,6 +64,16 @@
 								47 = { NOT = { has_trait = education_learning_4 } }
 								48 = { has_trait = education_learning_5 }
 								49 = { NOT = { has_trait = education_learning_5 } }
+								50 = { has_trait = education_republican_knowledge_1 }
+								51 = { NOT = { has_trait = education_republican_knowledge_1 } }
+								52 = { has_trait = education_republican_knowledge_2 }
+								53 = { NOT = { has_trait = education_republican_knowledge_2 } }
+								54 = { has_trait = education_republican_knowledge_3 }
+								55 = { NOT = { has_trait = education_republican_knowledge_3 } }
+								56 = { has_trait = education_republican_knowledge_4 }
+								57 = { NOT = { has_trait = education_republican_knowledge_4 } }
+								58 = { has_trait = education_republican_knowledge_5 }
+								59 = { NOT = { has_trait = education_republican_knowledge_5 } }
 							}
 						}
 						count = global_var:acs_gv_filter_trait_education_general_count
@@ -2885,14 +2895,21 @@
 			910 = { 
 				is_ruler = no
 				in_diplomatic_range = scope:acs_filter_diplomatic_range_root
+				acs_can_invite_to_court_trigger = yes
 				acs_invite_to_court > 0
 			}
 			911 = { 
 				is_ruler = no
 				in_diplomatic_range = scope:acs_filter_diplomatic_range_root
+				acs_can_invite_to_court_trigger = yes
 				acs_invite_to_court_with_gold > 0 
 			}
-			912 = { acs_invite_to_court <= 0 }
+			912 = {
+				OR = {
+					acs_invite_to_court <= 0
+					acs_can_invite_to_court_trigger = no
+				}
+			}
 
 			# Council Positions
 			950 = {
@@ -3106,14 +3123,6 @@
 			1118 = { NOT = { has_trait = scholarly_court_1 } }
 			1119 = { has_trait = scholarly_court_2 }
 			1120 = { NOT = { has_trait = scholarly_court_2 } }
-			1121 = { has_trait = education_republican_knowledge_1 }
-			1122 = { NOT = { has_trait = education_republican_knowledge_1 } }
-			1123 = { has_trait = education_republican_knowledge_2 }
-			1124 = { NOT = { has_trait = education_republican_knowledge_2 } }
-			1125 = { has_trait = education_republican_knowledge_3 }
-			1126 = { NOT = { has_trait = education_republican_knowledge_3 } }
-			1127 = { has_trait = education_republican_knowledge_4 }
-			1128 = { NOT = { has_trait = education_republican_knowledge_4 } }
 			1129 = { has_trait = lifestyle_voyager }
 			1130 = { NOT = { has_trait = lifestyle_voyager } }
 			1131 = { has_trait = lifestyle_wayfarer }
@@ -3251,44 +3260,6 @@
 			1254 = { this = this.faith.religious_head }
 			1255 = { this != this.faith.religious_head }
 
-			1300 = { has_government = feudal_government }
-			1301 = { has_government = republic_government }
-			1302 = { has_government = theocracy_government }
-			1303 = { has_government = clan_government }
-			1304 = { has_government = tribal_government }
-			1305 = { has_government = mercenary_government }
-			1306 = { has_government = holy_order_government }
-			1307 = { has_government = administrative_government }
-			1308 = { has_government = landless_adventurer_government }
-			1309 = { has_government = nomad_government }
-			1310 = { has_government = herder_government }
-			1311 = { has_government = wanua_government }
-			1312 = { has_government = celestial_government }
-			1313 = { has_government = mandala_government }
-			1314 = { has_government = steppe_admin_government }
-			1315 = { has_government = meritocratic_government }
-			1316 = { has_government = japan_administrative_government }
-			1317 = { has_government = japan_feudal_government }
-
-			1320 = { NOT = { has_government = feudal_government } }
-			1321 = { NOT = { has_government = republic_government } }
-			1322 = { NOT = { has_government = theocracy_government } }
-			1323 = { NOT = { has_government = clan_government } }
-			1324 = { NOT = { has_government = tribal_government } }
-			1325 = { NOT = { has_government = mercenary_government } }
-			1326 = { NOT = { has_government = holy_order_government } }
-			1327 = { NOT = { has_government = administrative_government } }
-			1328 = { NOT = { has_government = landless_adventurer_government } }
-			1329 = { NOT = { has_government = nomad_government } }
-			1330 = { NOT = { has_government = herder_government } }
-			1331 = { NOT = { has_government = wanua_government } }
-			1332 = { NOT = { has_government = celestial_government } }
-			1333 = { NOT = { has_government = mandala_government } }
-			1334 = { NOT = { has_government = steppe_admin_government } }
-			1335 = { NOT = { has_government = meritocratic_government } }
-			1336 = { NOT = { has_government = japan_administrative_government } }
-			1337 = { NOT = { has_government = japan_feudal_government } }
-			
 			1350 = { 
 				is_ruler = yes
 				vassal_contract_has_modifiable_obligations = yes
@@ -3331,32 +3302,6 @@
 			1368 = { liege = { has_imprisonment_reason = prev } } # Criminal for his liege
 			1369 = { NOT = { scope:acs_filter_hooks_root = { has_imprisonment_reason = prev } } } # Not criminal for me
 			1370 = { NOT = { liege = { has_imprisonment_reason = prev } } } # Not criminal for his liege
-			
-			# My relationships filter
-			1373 = { has_relation_friend = scope:acs_filter_hooks_root } # friend
-			1374 = { has_relation_lover = scope:acs_filter_hooks_root } # lover
-			1375 = { has_relation_rival = scope:acs_filter_hooks_root } # rival
-			1376 = { has_relation_soulmate = scope:acs_filter_hooks_root } # soulmate
-			1377 = { has_relation_nemesis = scope:acs_filter_hooks_root } # nemesis
-			1378 = { has_relation_bully = scope:acs_filter_hooks_root } # bully
-			1379 = { has_relation_victim = scope:acs_filter_hooks_root } # victim
-			1380 = { has_relation_mentor = scope:acs_filter_hooks_root } # mentor
-			1381 = { has_relation_ward = scope:acs_filter_hooks_root } # ward
-			1382 = { 
-				NOT = { 
-					OR = {
-						has_relation_friend = scope:acs_filter_hooks_root
-						has_relation_lover = scope:acs_filter_hooks_root
-						has_relation_rival = scope:acs_filter_hooks_root
-						has_relation_soulmate = scope:acs_filter_hooks_root
-						has_relation_nemesis = scope:acs_filter_hooks_root
-						has_relation_bully = scope:acs_filter_hooks_root
-						has_relation_victim = scope:acs_filter_hooks_root
-						has_relation_mentor = scope:acs_filter_hooks_root
-						has_relation_ward = scope:acs_filter_hooks_root
-					} 
-				} 
-			}
 			
 			# Consort of filter (character is consort of...)
 			1385 = { any_spouse = { is_ruler = yes highest_held_title_tier = tier_hegemony } } # Hegemon
@@ -3576,6 +3521,86 @@
 			1753 = { NOT = { has_court_position = laureate_camp_officer } }
 			1754 = { has_court_position = camp_priest_camp_officer }
 			1755 = { NOT = { has_court_position = camp_priest_camp_officer } }
+
+			# My relationships filter
+			1800 = { has_relation_friend = scope:acs_filter_hooks_root } # friend
+			1801 = { has_relation_lover = scope:acs_filter_hooks_root } # lover
+			1802 = { has_relation_rival = scope:acs_filter_hooks_root } # rival
+			1803 = { has_relation_soulmate = scope:acs_filter_hooks_root } # soulmate
+			1804 = { has_relation_nemesis = scope:acs_filter_hooks_root } # nemesis
+			1805 = { has_relation_bully = scope:acs_filter_hooks_root } # bully
+			1806 = { has_relation_victim = scope:acs_filter_hooks_root } # victim
+			1807 = { has_relation_mentor = scope:acs_filter_hooks_root } # mentor
+			1808 = { has_relation_ward = scope:acs_filter_hooks_root } # ward
+			1809 = { NOT = { has_relation_friend = scope:acs_filter_hooks_root } } # not friend
+			1810 = { NOT = { has_relation_lover = scope:acs_filter_hooks_root } } # not lover
+			1811 = { NOT = { has_relation_rival = scope:acs_filter_hooks_root } } # not rival
+			1812 = { NOT = { has_relation_soulmate = scope:acs_filter_hooks_root } } # not soulmate
+			1813 = { NOT = { has_relation_nemesis = scope:acs_filter_hooks_root } } # not nemesis
+			1814 = { NOT = { has_relation_bully = scope:acs_filter_hooks_root } } # not bully
+			1815 = { NOT = { has_relation_victim = scope:acs_filter_hooks_root } } # not victim
+			1816 = { NOT = { has_relation_mentor = scope:acs_filter_hooks_root } } # not mentor
+			1817 = { NOT = { has_relation_ward = scope:acs_filter_hooks_root } } # not ward
+			1818 = {
+				NOT = { 
+					OR = {
+						has_relation_friend = scope:acs_filter_hooks_root
+						has_relation_lover = scope:acs_filter_hooks_root
+						has_relation_rival = scope:acs_filter_hooks_root
+						has_relation_soulmate = scope:acs_filter_hooks_root
+						has_relation_nemesis = scope:acs_filter_hooks_root
+						has_relation_bully = scope:acs_filter_hooks_root
+						has_relation_victim = scope:acs_filter_hooks_root
+						has_relation_mentor = scope:acs_filter_hooks_root
+						has_relation_ward = scope:acs_filter_hooks_root
+					} 
+				} 
+			}
+			
+			# Government types
+			1900 = { has_government = feudal_government }
+			1901 = { has_government = republic_government }
+			1902 = { has_government = clan_government }
+			1903 = { has_government = tribal_government }
+			1904 = { has_government = wanua_government }
+			1905 = { has_government = mercenary_government }
+			1906 = { has_government = holy_order_government }
+			1907 = { has_government = monastic_holy_order_government }
+			1908 = { has_government = administrative_government }
+			1909 = { has_government = landless_adventurer_government }
+			1910 = { has_government = nomad_government }
+			1911 = { has_government = herder_government }
+			1912 = { has_government = celestial_government }
+			1913 = { has_government = mandala_government }
+			1914 = { has_government = steppe_admin_government }
+			1915 = { has_government = meritocratic_government }
+			1916 = { has_government = merchant_government }
+			1917 = { has_government = japan_administrative_government }
+			1918 = { has_government = japan_feudal_government }
+			1919 = { has_government = theocracy_government }
+			1920 = { has_government = ecclesiastical_government }
+
+			1950 = { NOT = { has_government = feudal_government } }
+			1951 = { NOT = { has_government = republic_government } }
+			1952 = { NOT = { has_government = clan_government } }
+			1953 = { NOT = { has_government = tribal_government } }
+			1954 = { NOT = { has_government = wanua_government } }
+			1955 = { NOT = { has_government = mercenary_government } }
+			1956 = { NOT = { has_government = holy_order_government } }
+			1957 = { NOT = { has_government = monastic_holy_order_government } }
+			1958 = { NOT = { has_government = administrative_government } }
+			1959 = { NOT = { has_government = landless_adventurer_government } }
+			1960 = { NOT = { has_government = nomad_government } }
+			1961 = { NOT = { has_government = herder_government } }
+			1962 = { NOT = { has_government = celestial_government } }
+			1963 = { NOT = { has_government = mandala_government } }
+			1964 = { NOT = { has_government = steppe_admin_government } }
+			1965 = { NOT = { has_government = meritocratic_government } }
+			1966 = { NOT = { has_government = merchant_government } }
+			1967 = { NOT = { has_government = japan_administrative_government } }
+			1968 = { NOT = { has_government = japan_feudal_government } }
+			1969 = { NOT = { has_government = theocracy_government } }
+			1970 = { NOT = { has_government = ecclesiastical_government } }
 
 			# Commander traits
 			3000 = { has_trait = logistician }
@@ -4028,6 +4053,86 @@
 			3585 = { is_not_level_2_of_3 = { TRAIT = devoted } }
 			3586 = { is_level_3_of_3 = { TRAIT = devoted } }
 			3587 = { is_not_level_3_of_3 = { TRAIT = devoted } }
+			# Merchant
+			3588 = { has_trait = lifestyle_merchant }
+			3589 = { NOT = { has_trait = lifestyle_merchant } }
+			# Merchant - caravaneer
+			3590 = { is_track_level_0_of_2 = { TRAIT = lifestyle_merchant TRACK = caravaneer } }
+			3591 = { is_not_track_level_0_of_2 = { TRAIT = lifestyle_merchant TRACK = caravaneer } }
+			3592 = { is_track_level_1_of_2 = { TRAIT = lifestyle_merchant TRACK = caravaneer } }
+			3593 = { is_not_track_level_1_of_2 = { TRAIT = lifestyle_merchant TRACK = caravaneer } }
+			3594 = { is_track_level_2_of_2 = { TRAIT = lifestyle_merchant TRACK = caravaneer } }
+			3595 = { is_not_track_level_2_of_2 = { TRAIT = lifestyle_merchant TRACK = caravaneer } }
+			# Merchant - artisan
+			3596 = { is_track_level_0_of_2 = { TRAIT = lifestyle_merchant TRACK = artisan } }
+			3597 = { is_not_track_level_0_of_2 = { TRAIT = lifestyle_merchant TRACK = artisan } }
+			3598 = { is_track_level_1_of_2 = { TRAIT = lifestyle_merchant TRACK = artisan } }
+			3599 = { is_not_track_level_1_of_2 = { TRAIT = lifestyle_merchant TRACK = artisan } }
+			3600 = { is_track_level_2_of_2 = { TRAIT = lifestyle_merchant TRACK = artisan } }
+			3601 = { is_not_track_level_2_of_2 = { TRAIT = lifestyle_merchant TRACK = artisan } }
+			# Merchant - creditor
+			3602 = { is_track_level_0_of_2 = { TRAIT = lifestyle_merchant TRACK = creditor } }
+			3603 = { is_not_track_level_0_of_2 = { TRAIT = lifestyle_merchant TRACK = creditor } }
+			3604 = { is_track_level_1_of_2 = { TRAIT = lifestyle_merchant TRACK = creditor } }
+			3605 = { is_not_track_level_1_of_2 = { TRAIT = lifestyle_merchant TRACK = creditor } }
+			3606 = { is_track_level_2_of_2 = { TRAIT = lifestyle_merchant TRACK = creditor } }
+			3607 = { is_not_track_level_2_of_2 = { TRAIT = lifestyle_merchant TRACK = creditor } }
+			# Dealbreaker
+			3608 = { has_trait = dealbreaker }
+			3609 = { NOT = { has_trait = dealbreaker } }
+			# Associate
+			3610 = { has_trait = merchant_associate }
+			3611 = { NOT = { has_trait = merchant_associate } }
+			# Adopted
+			3612 = { has_trait = adopted_no_inheritance }
+			3613 = { NOT = { has_trait = adopted_no_inheritance } }
+			# Ethnicity filter
+			4000 = { has_ethnicity = african } # african
+			4001 = { has_ethnicity = east_african } # east_african
+			4002 = { has_ethnicity = arab } # arab
+			4003 = { has_ethnicity = asian } # asian
+			4004 = { has_ethnicity = asian_austronesian } # asian_austronesian
+			4005 = { has_ethnicity = asian_emishi_ainu } # asian_emishi_ainu
+			4006 = { has_ethnicity = asian_han_chinese } # asian_han_chinese
+			4007 = { has_ethnicity = asian_japanese } # asian_japanese
+			4008 = { has_ethnicity = asian_malay } # asian_malay
+			4009 = { has_ethnicity = asian_manchu_korean } # asian_manchu_korean
+			4010 = { has_ethnicity = asian_mongol } # asian_mongol
+			4011 = { has_ethnicity = asian_tibetan } # asian_tibetan
+			4012 = { OR = { has_ethnicity = circumpolar has_ethnicity = circumpolar_blonde_hair has_ethnicity = circumpolar_brown_hair has_ethnicity = circumpolar_dark_hair } } # circumpolar
+			4013 = { has_ethnicity = indian } # indian
+			4014 = { has_ethnicity = south_indian } # south_indian
+			4015 = { OR = { has_ethnicity = slavic has_ethnicity = slavic_blond has_ethnicity = slavic_brown_hair has_ethnicity = slavic_dark_hair has_ethnicity = slavic_ginger } } # slavic
+			4016 = { OR = { has_ethnicity = caucasian has_ethnicity = caucasian_blond has_ethnicity = caucasian_brown_hair has_ethnicity = caucasian_dark_hair has_ethnicity = caucasian_ginger } } # caucasian
+			4017 = { OR = { has_ethnicity = caucasian_northern_blond has_ethnicity = caucasian_northern_brown_hair has_ethnicity = caucasian_northern_dark_hair has_ethnicity = caucasian_northern_ginger has_ethnicity = slavic_northern_blond has_ethnicity = slavic_northern_brown_hair has_ethnicity = slavic_northern_dark_hair has_ethnicity = slavic_northern_ginger has_ethnicity = northern_ruler_designer } } # northern
+			4018 = { OR = { has_ethnicity = mediterranean has_ethnicity = mediterranean_ruler_designer } } # mediterranean
+			4019 = { OR = { has_ethnicity = mediterranean_byzantine has_ethnicity = byzantine } } # byzantine
+			4020 = { has_ethnicity = turkic } # turkic
+			4021 = { has_ethnicity = turkic_west } # turkic_west
+			4022 = { has_ethnicity = papuan } # papuan
+			4023 = { NOT = { has_ethnicity = african } } # not african
+			4024 = { NOT = { has_ethnicity = east_african } } # not east_african
+			4025 = { NOT = { has_ethnicity = arab } } # not arab
+			4026 = { NOT = { has_ethnicity = asian } } # not asian
+			4027 = { NOT = { has_ethnicity = asian_austronesian } } # not asian_austronesian
+			4028 = { NOT = { has_ethnicity = asian_emishi_ainu } } # not asian_emishi_ainu
+			4029 = { NOT = { has_ethnicity = asian_han_chinese } } # not asian_han_chinese
+			4030 = { NOT = { has_ethnicity = asian_japanese } } # not asian_japanese
+			4031 = { NOT = { has_ethnicity = asian_malay } } # not asian_malay
+			4032 = { NOT = { has_ethnicity = asian_manchu_korean } } # not asian_manchu_korean
+			4033 = { NOT = { has_ethnicity = asian_mongol } } # not asian_mongol
+			4034 = { NOT = { has_ethnicity = asian_tibetan } } # not asian_tibetan
+			4035 = { NOT = { OR = { has_ethnicity = circumpolar has_ethnicity = circumpolar_blonde_hair has_ethnicity = circumpolar_brown_hair has_ethnicity = circumpolar_dark_hair } } } # not circumpolar
+			4036 = { NOT = { has_ethnicity = indian } } # not indian
+			4037 = { NOT = { has_ethnicity = south_indian } } # not south_indian
+			4038 = { NOT = { OR = { has_ethnicity = slavic has_ethnicity = slavic_blond has_ethnicity = slavic_brown_hair has_ethnicity = slavic_dark_hair has_ethnicity = slavic_ginger } } } # not slavic
+			4039 = { NOT = { OR = { has_ethnicity = caucasian has_ethnicity = caucasian_blond has_ethnicity = caucasian_brown_hair has_ethnicity = caucasian_dark_hair has_ethnicity = caucasian_ginger } } } # not caucasian
+			4040 = { NOT = { OR = { has_ethnicity = caucasian_northern_blond has_ethnicity = caucasian_northern_brown_hair has_ethnicity = caucasian_northern_dark_hair has_ethnicity = caucasian_northern_ginger has_ethnicity = slavic_northern_blond has_ethnicity = slavic_northern_brown_hair has_ethnicity = slavic_northern_dark_hair has_ethnicity = slavic_northern_ginger has_ethnicity = northern_ruler_designer } } } # not northern
+			4041 = { NOT = { OR = { has_ethnicity = mediterranean has_ethnicity = mediterranean_ruler_designer } } } # not mediterranean
+			4042 = { NOT = { OR = { has_ethnicity = mediterranean_byzantine has_ethnicity = byzantine } } } # not byzantine
+			4043 = { NOT = { has_ethnicity = turkic } } # not turkic
+			4044 = { NOT = { has_ethnicity = turkic_west } } # not turkic_west
+			4045 = { NOT = { has_ethnicity = papuan } } # not papuan
 		}
 	}
 }

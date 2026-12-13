@@ -136,54 +136,6 @@
 					}
 				} 
 			}
-			flowcontainer = { 
-				acs_trait_item_left = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'education_republican_knowledge_1' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1121' ) ).End )]"
-						
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1121' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1121' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_right = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'education_republican_knowledge_3' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1125' ) ).End )]"
-						
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1125' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1125' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				} 
-			}
-			flowcontainer = { 
-				acs_trait_item_left = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'education_republican_knowledge_2' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1123' ) ).End )]"
-						
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1123' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1123' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				}
-				acs_trait_item_right = {
-					datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
-					blockoverride "acs_trait_item_action" {
-						datacontext = "[GetTrait( 'education_republican_knowledge_4' )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1127' ) ).End )]"
-						
-					}
-					blockoverride "acs_checkbox_state" {
-						frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1127' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)1127' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
-					}
-				} 
-			}
 		}
 	}
 }

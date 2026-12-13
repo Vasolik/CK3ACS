@@ -744,6 +744,12 @@ acs_invite_to_court_for_sort = {
 		limit = { is_ruler = yes }
 		add = -10000
 	}
+	# Characters the vanilla interaction would refuse outright
+	# (cooldown, holy orders, employed by host, imprisoned, etc.)
+	if = {
+		limit = { NOT = { acs_can_invite_to_court_trigger = yes } }
+		add = -15000
+	}
 }
 
 acs_invite_to_court_with_gold = {
@@ -762,7 +768,8 @@ acs_invite_to_court_with_gold = {
 }
 
 acs_invite_to_court = {
-	value = -50
+	# Vanilla invite_to_court_interaction ai_accept base (00_courtier_and_guest_interactions.txt)
+	value = -80
 
 	#Opinions
 	#Opinions of their Liege, if this is good, you get a negative modifier to invite to your court; why would they leave?
@@ -796,10 +803,13 @@ acs_invite_to_court = {
 		}
 	}
 
-	# Stooge modifier (non recruitable)
+	# Stooge modifier (non recruitable) - only blocks recruitment by the stooge's controller
 	if = {
-		limit = { has_variable = non_recruitable_var }
-		add = -2000
+		limit = {
+			has_variable = non_recruitable_var
+			var:non_recruitable_var = scope:acs_invite_to_court
+		}
+		add = -200
 	}
 
 	#Current roles
@@ -1079,23 +1089,57 @@ acs_invite_to_court = {
 		}
 	}
 
+	# House unity (clan) / company sentiment (merchant company) - only for members of the player's house
 	if = {
 		limit = {
-			scope:acs_invite_to_court = { government_has_flag = government_is_clan }
-			exists = house
-			exists = scope:acs_invite_to_court.house
-			house = scope:acs_invite_to_court.house
-			house = {
-				OR = {
-					has_house_unity_stage = harmonious
-					has_house_unity_stage = friendly
-				}
+			scope:acs_invite_to_court = {
+				government_has_flag = government_uses_house_unity
+				exists = house
+			}
+			house ?= {
+				this = scope:acs_invite_to_court.house
+				house_unity_is_positive_trigger = yes
 			}
 		}
 		add = {
 			value = scope:acs_invite_to_court.house.house_unity_value
 			multiply = 0.5
 		}
+	}
+	if = {
+		limit = {
+			scope:acs_invite_to_court = {
+				government_has_flag = government_uses_company_sentiment
+				exists = house
+			}
+			house ?= {
+				this = scope:acs_invite_to_court.house
+				house_unity_is_positive_trigger = yes
+			}
+		}
+		add = {
+			value = scope:acs_invite_to_court.house.house_unity_value
+			multiply = 0.5
+		}
+	}
+	# Recipient's liege company sentiment stages
+	if = {
+		limit = {
+			liege ?= {
+				government_has_flag = government_is_merchant
+				house ?= { has_house_unity_stage = rapacious_cs }
+			}
+		}
+		add = 50
+	}
+	if = {
+		limit = {
+			liege ?= {
+				government_has_flag = government_is_merchant
+				house ?= { has_house_unity_stage = opportunistic_cs }
+			}
+		}
+		add = 20
 	}
 
 	if = {
@@ -1146,9 +1190,63 @@ acs_invite_to_court = {
 	if = {
 		limit = {
 			has_variable = cid_1010_no_invite_var
-			var:cid_1010_no_invite_var = scope:actor
+			var:cid_1010_no_invite_var = scope:acs_invite_to_court
 		}
 		add = -200
+	}
+
+	#Guelphs & Ghibellines
+	if = {
+		limit = {
+			has_opinion_modifier = {
+				modifier = banished_me
+				target = scope:acs_invite_to_court
+			}
+		}
+		add = -500
+	}
+	if = {
+		limit = {
+			scope:acs_invite_to_court = { is_ghibelline_trigger = yes }
+			exists = var:displaced_ghibelline_ruler
+		}
+		add = 100
+	}
+	if = {
+		limit = {
+			scope:acs_invite_to_court = { is_guelph_trigger = yes }
+			exists = var:displaced_guelph_ruler
+		}
+		add = 100
+	}
+	if = {
+		limit = {
+			scope:acs_invite_to_court = { is_ghibelline_trigger = yes }
+			exists = var:displaced_guelph_ruler
+		}
+		add = -200
+	}
+	if = {
+		limit = {
+			scope:acs_invite_to_court = { is_guelph_trigger = yes }
+			exists = var:displaced_ghibelline_ruler
+		}
+		add = -200
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					scope:acs_invite_to_court = { is_guelph_trigger = yes }
+					var:displaced_ghibelline_ruler ?= scope:acs_invite_to_court
+				}
+				AND = {
+					scope:acs_invite_to_court = { is_ghibelline_trigger = yes }
+					var:displaced_guelph_ruler ?= scope:acs_invite_to_court
+				}
+			}
+		}
+		add = -1000
 	}
 }
 

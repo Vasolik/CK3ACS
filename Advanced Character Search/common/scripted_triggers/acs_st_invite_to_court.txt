@@ -1,0 +1,45 @@
+﻿# Mirrors the vanilla invite_to_court_interaction availability rules from
+# common/character_interactions/00_courtier_and_guest_interactions.txt (1.21):
+# the "is_shown" block plus the blocking conditions of "is_valid_showing_failures_only".
+# Evaluated with this = candidate; scope:acs_invite_to_court = the searching player.
+acs_can_invite_to_court_trigger = {
+	# is_shown: the interaction is not even displayed for these
+	NOR = {
+		is_courtier_of = scope:acs_invite_to_court
+		is_foreign_court_guest = yes
+		host ?= scope:acs_invite_to_court
+		has_trait = order_member
+		is_ruler = yes
+		location ?= { is_sea_province = yes }
+	}
+	# Invite cooldown (set for 5 years after being invited to a court)
+	OR = {
+		NOT = { exists = liege }
+		NOT = { has_variable = invite_to_court_cooldown }
+	}
+	# Nomad defector already promised to this ruler
+	NAND = {
+		has_variable = nomad_defector_var
+		var:nomad_defector_var = scope:acs_invite_to_court
+	}
+	# Recently joined a holy order
+	NAND = {
+		OR = {
+			has_trait = devoted
+			has_trait = order_member
+		}
+		liege ?= { government_has_flag = government_is_holy_order }
+		has_variable = recent_vows
+	}
+	# Child serving in a holy order
+	NAND = {
+		has_trait = devoted
+		liege ?= { government_has_flag = government_is_holy_order }
+		is_adult = no
+	}
+	# Employment and circumstance blocks (imprisoned, consort of host, employed by host, heir of host, etc.)
+	can_recruit_character_to_court_trigger = {
+		RECRUITER = scope:acs_invite_to_court
+		RECRUITEE = this
+	}
+}

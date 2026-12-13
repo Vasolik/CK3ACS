@@ -521,6 +521,224 @@
 					}
 				}
 
+				# Merchant
+				flowcontainer = {
+					direction = vertical
+					spacing = 2
+
+					acs_trait_item_custom_center = {
+						datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+						blockoverride "acs_trait_item_action" {
+							datacontext = "[GetTrait( 'lifestyle_merchant' )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3588' ) ).End )]"
+						}
+						blockoverride "acs_checkbox_state" {
+							frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3588' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3588' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+						}
+						blockoverride "acs_filter_name" {
+							text = "trait_lifestyle_merchant"
+						}
+						blockoverride "acs_custom_image" {
+							texture = "gfx/interface/icons/traits/lifestyle_merchant.dds"
+						}
+					}
+
+					# Merchant - caravaneer
+					flowcontainer = {
+						direction = horizontal
+						spacing = 5
+
+						acs_trait_item_custom_left = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3590' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3590' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3590' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_caravaneer"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/caravaneer.dds"
+							}
+						}
+
+						acs_trait_item_custom_right = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3592' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3592' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3592' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_caravaneer"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/caravaneer.dds"
+							}
+							blockoverride "acs_trait_level_icon" {
+								texture = "gfx/interface/icons/traits/_stars_1.dds"
+							}
+						}
+					}
+
+					flowcontainer = {
+						direction = horizontal
+						spacing = 5
+
+						acs_trait_item_custom_left = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3594' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3594' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3594' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_caravaneer"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/caravaneer.dds"
+							}
+							blockoverride "acs_trait_level_icon" {
+								texture = "gfx/interface/icons/traits/_stars_2.dds"
+							}
+						}
+					}
+
+					# Merchant - artisan
+					flowcontainer = {
+						direction = horizontal
+						spacing = 5
+
+						acs_trait_item_custom_left = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3596' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3596' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3596' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_artisan"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/artisan.dds"
+							}
+						}
+
+						acs_trait_item_custom_right = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3598' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3598' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3598' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_artisan"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/artisan.dds"
+							}
+							blockoverride "acs_trait_level_icon" {
+								texture = "gfx/interface/icons/traits/_stars_1.dds"
+							}
+						}
+					}
+
+					flowcontainer = {
+						direction = horizontal
+						spacing = 5
+
+						acs_trait_item_custom_left = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3600' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3600' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3600' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_artisan"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/artisan.dds"
+							}
+							blockoverride "acs_trait_level_icon" {
+								texture = "gfx/interface/icons/traits/_stars_2.dds"
+							}
+						}
+					}
+
+					# Merchant - creditor
+					flowcontainer = {
+						direction = horizontal
+						spacing = 5
+
+						acs_trait_item_custom_left = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3602' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3602' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3602' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_creditor"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/creditor.dds"
+							}
+						}
+
+						acs_trait_item_custom_right = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3604' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3604' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3604' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_creditor"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/creditor.dds"
+							}
+							blockoverride "acs_trait_level_icon" {
+								texture = "gfx/interface/icons/traits/_stars_1.dds"
+							}
+						}
+					}
+
+					flowcontainer = {
+						direction = horizontal
+						spacing = 5
+
+						acs_trait_item_custom_left = {
+							datacontext = "[GetScriptedGui( 'acs_filter_simple_checkbox' )]"
+							blockoverride "acs_trait_item_action" {
+								onclick = "[ScriptedGui.Execute( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)0' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3606' ) ).End )]"
+							}
+							blockoverride "acs_checkbox_state" {
+								frame = "[Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3606' ) ).End ) , '(int32)2' ,  Select_int32( ScriptedGui.IsShown( GuiScope.AddScope( 'ctrl_value', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'position' , MakeScopeValue( '(CFixedPoint)3606' ) ).End ) , '(int32)3' , '(int32)1' ) )]"
+							}
+							blockoverride "acs_filter_name" {
+								text = "trait_track_creditor"
+							}
+							blockoverride "acs_custom_image" {
+								texture = "gfx/interface/icons/trait_level_tracks/creditor.dds"
+							}
+							blockoverride "acs_trait_level_icon" {
+								texture = "gfx/interface/icons/traits/_stars_2.dds"
+							}
+						}
+					}
+				}
+
 				# Mystic
 				flowcontainer = {
 					direction = vertical
